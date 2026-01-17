@@ -1,0 +1,106 @@
+[gd_resource type="VisualShader" load_steps=15 format=3 uid="uid://lspwocdb1fy6"]
+
+[sub_resource type="VisualShaderNodeVec2Constant" id="VisualShaderNodeVec2Constant_so6x7"]
+constant = Vector2(1.517, 60.914)
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_xkwgt"]
+expanded_output_ports = [0]
+source = 5
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_y4tyw"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(1, 1, 1, 1), 2, 0.5]
+op_type = 6
+
+[sub_resource type="VisualShaderNodeVec3Constant" id="VisualShaderNodeVec3Constant_2n1so"]
+
+[sub_resource type="VisualShaderNodeVec2Parameter" id="VisualShaderNodeVec2Parameter_so6x7"]
+parameter_name = "Vector2Parameter"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_xkwgt"]
+parameter_name = "FloatParameter"
+hint = 1
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_so6x7"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_y4tyw"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_kt2xr"]
+input_name = "texture"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_dxm3v"]
+expanded_output_ports = [0]
+source = 5
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_rlftd"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_3b1qr"]
+expanded_output_ports = [0]
+input_name = "texture_pixel_size"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_o2dua"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(1, 1)]
+expanded_output_ports = [0]
+op_type = 0
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_2n1so"]
+output_port_for_preview = 0
+input_name = "uv"
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+uniform float FloatParameter : hint_range(0.0, 1.0);
+
+
+
+void fragment() {
+// FloatParameter:16
+	float n_out16p0 = FloatParameter;
+
+
+// Output:0
+	COLOR.a = n_out16p0;
+
+
+}
+"
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(1160, 180)
+nodes/vertex/2/node = SubResource("VisualShaderNodeInput_2n1so")
+nodes/vertex/2/position = Vector2(200, 160)
+nodes/fragment/0/position = Vector2(1460, 180)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_so6x7")
+nodes/fragment/2/position = Vector2(-300, -140)
+nodes/fragment/4/node = SubResource("VisualShaderNodeInput_y4tyw")
+nodes/fragment/4/position = Vector2(400, 460)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_kt2xr")
+nodes/fragment/5/position = Vector2(-300, -40)
+nodes/fragment/6/node = SubResource("VisualShaderNodeTexture_dxm3v")
+nodes/fragment/6/position = Vector2(500, 180)
+nodes/fragment/7/node = SubResource("VisualShaderNodeVectorOp_rlftd")
+nodes/fragment/7/position = Vector2(240, 200)
+nodes/fragment/8/node = SubResource("VisualShaderNodeInput_3b1qr")
+nodes/fragment/8/position = Vector2(-360, 180)
+nodes/fragment/9/node = SubResource("VisualShaderNodeVectorOp_o2dua")
+nodes/fragment/9/position = Vector2(0, 200)
+nodes/fragment/10/node = SubResource("VisualShaderNodeVec2Constant_so6x7")
+nodes/fragment/10/position = Vector2(-220, 400)
+nodes/fragment/11/node = SubResource("VisualShaderNodeTexture_xkwgt")
+nodes/fragment/11/position = Vector2(500, -80)
+nodes/fragment/13/node = SubResource("VisualShaderNodeMix_y4tyw")
+nodes/fragment/13/position = Vector2(1060, 180)
+nodes/fragment/14/node = SubResource("VisualShaderNodeVec3Constant_2n1so")
+nodes/fragment/14/position = Vector2(420, -180)
+nodes/fragment/15/node = SubResource("VisualShaderNodeVec2Parameter_so6x7")
+nodes/fragment/15/position = Vector2(300, -20)
+nodes/fragment/16/node = SubResource("VisualShaderNodeFloatParameter_xkwgt")
+nodes/fragment/16/position = Vector2(1040, 60)
+nodes/fragment/connections = PackedInt32Array(5, 0, 6, 2, 2, 0, 7, 0, 8, 0, 9, 0, 9, 0, 7, 1, 7, 0, 6, 0, 10, 0, 9, 1, 5, 0, 11, 2, 2, 0, 11, 0, 16, 0, 0, 1)

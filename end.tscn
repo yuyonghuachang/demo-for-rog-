@@ -1,0 +1,64 @@
+[gd_scene load_steps=5 format=3 uid="uid://31dvys70v61n"]
+
+[ext_resource type="Script" uid="uid://bweff2m7f5a6b" path="res://end.gd" id="1_egc6y"]
+[ext_resource type="Texture2D" uid="uid://ym51xftk7diu" path="res://player.png" id="1_n735c"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_egc6y"]
+font_size = 67
+outline_size = 10
+shadow_size = 17
+shadow_color = Color(0, 0, 0, 0.7490196)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt2ag"]
+atlas = ExtResource("1_n735c")
+region = Rect2(338.06403, 563.2086, 367.19617, 106.706604)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_egc6y")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -153.0
+offset_top = 156.0
+offset_right = 170.0
+offset_bottom = 248.0
+grow_horizontal = 2
+text = "gameover"
+label_settings = SubResource("LabelSettings_egc6y")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -195.0
+offset_top = 307.0
+offset_right = 180.0
+offset_bottom = 421.0
+grow_horizontal = 2
+icon = SubResource("AtlasTexture_lt2ag")
+flat = true
+
+[node name="Label" type="Label" parent="Button"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -139.5
+offset_top = 10.0
+offset_right = 183.5
+offset_bottom = 102.0
+grow_horizontal = 2
+text = "restart"
+label_settings = SubResource("LabelSettings_egc6y")
+
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

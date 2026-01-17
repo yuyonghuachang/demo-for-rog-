@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://gkqj0jixygrj"]
+
+[ext_resource type="Script" uid="uid://4yhaubsicgbd" path="res://敌人.gd" id="1_42fpm"]
+[ext_resource type="Texture2D" uid="uid://ym51xftk7diu" path="res://player.png" id="1_lee86"]
+[ext_resource type="Shader" uid="uid://dngba8rho5f07" path="res://影子shader.gdshader" id="1_y5mxt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qokys"]
+shader = ExtResource("1_y5mxt")
+shader_parameter/shad_color = Color(0, 0, 0, 1)
+shader_parameter/width = -50.0
+shader_parameter/rotation = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_42fpm"]
+
+[node name="Area2D" type="Area2D"]
+material = SubResource("ShaderMaterial_qokys")
+collision_mask = 3
+script = ExtResource("1_42fpm")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_42fpm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+use_parent_material = true
+scale = Vector2(0.033691406, 0.033691406)
+texture = ExtResource("1_lee86")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[connection signal="body_shape_entered" from="." to="." method="_碰到"]

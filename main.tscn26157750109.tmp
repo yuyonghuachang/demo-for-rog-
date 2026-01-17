@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3 uid="uid://cgq4awk53fep4"]
+
+[ext_resource type="Shader" uid="uid://dngba8rho5f07" path="res://影子shader.gdshader" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://ctprlafvy7l6j" path="res://玩家.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ym51xftk7diu" path="res://player.png" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://by167g1oqa420" path="res://球.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://clqqo65t2qaud" path="res://敌人生成器.gd" id="5_272bh"]
+[ext_resource type="PackedScene" uid="uid://gkqj0jixygrj" path="res://敌人.tscn" id="5_lquwl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
+shader = ExtResource("1_h2yge")
+shader_parameter/shad_color = Color(0.2, 0.105882354, 0.2509804, 1)
+shader_parameter/width = -50.0
+shader_parameter/rotation = 0.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
+friction = 0.0
+bounce = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2yge"]
+shader = ExtResource("1_h2yge")
+shader_parameter/shad_color = Color(0, 0, 0, 1)
+shader_parameter/width = -50.0
+shader_parameter/rotation = 0.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1bvp3"]
+friction = 0.55
+bounce = 0.5
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_lquwl"]
+vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 0, 648, 1152, 648, 1152, 0)])
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+material = SubResource("ShaderMaterial_1bvp3")
+position = Vector2(617, 234)
+script = ExtResource("1_ig7tw")
+
+[node name="本体" type="Sprite2D" parent="CharacterBody2D"]
+use_parent_material = true
+scale = Vector2(0.045, 0.046)
+texture = ExtResource("2_0xm2m")
+
+[node name="棒球棒" type="Sprite2D" parent="CharacterBody2D"]
+use_parent_material = true
+position = Vector2(-16.999985, -50.000004)
+rotation = 2.2026055
+scale = Vector2(0.07078124, 0.23938692)
+texture = ExtResource("2_0xm2m")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D"]
+position = Vector2(-16.999985, -50.000004)
+rotation = 2.2026055
+polygon = PackedVector2Array(-8.338394, 63.10681, 11.660233, 63.3407, 15.53714, 56.785522, 17.425873, 49.207153, 18.507675, 42.2193, 18.57759, -32.184998, 17.355377, -47.40027, 13.8701935, -57.2417, 11.291443, -59.07202, -8.707199, -59.305847, -12.742004, -56.352844, -15.654037, -46.786194, -17.601257, -34.20813, -17.02211, 36.00348, -16.174149, 49.014282, -13.279587, 58.048706, -11.724106, 61.867188)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+metadata/_edit_group_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+build_mode = 1
+polygon = PackedVector2Array(0, 0, 0, 648, 1152, 648, 1152, 0)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+material = SubResource("ShaderMaterial_h2yge")
+position = Vector2(302, 234)
+collision_layer = 2
+collision_mask = 3
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_1bvp3")
+can_sleep = false
+continuous_cd = 2
+script = ExtResource("4_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
+use_parent_material = true
+scale = Vector2(0.19, 0.19)
+texture = ExtResource("2_0xm2m")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RigidBody2D"]
+position = Vector2(2.011818, 1.5662117)
+polygon = PackedVector2Array(-26.011827, -48.566223, 26.988173, -48.566223, 33.988174, -46.566223, 38.988174, -43.566223, 43.988174, -38.566223, 46.988174, -33.566223, 48.988174, -25.566223, 48.988174, 25.433777, 46.988174, 33.433777, 43.988174, 38.433777, 40.988174, 42.433777, 35.988174, 45.433777, 28.988173, 48.433777, -27.011827, 48.433777, -33.011826, 47.433777, -42.011826, 41.433777, -46.011826, 35.433777, -48.011826, 29.433777, -49.011826, 25.433777, -49.011826, -25.566223, -47.011826, -32.566223, -45.011826, -37.566223, -40.011826, -42.566223, -34.011826, -46.566223)
+
+[node name="敌人生成器" type="Node2D" parent="."]
+script = ExtResource("5_272bh")
+"敌人场景" = ExtResource("5_lquwl")
+
+[node name="Timer" type="Timer" parent="敌人生成器"]
+autostart = true
+
+[node name="Area2D" parent="敌人生成器" instance=ExtResource("5_lquwl")]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_lquwl")
+
+[connection signal="timeout" from="敌人生成器/Timer" to="敌人生成器" method="_on_timer_timeout"]
